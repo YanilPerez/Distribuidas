@@ -1,0 +1,9 @@
+# Configuración PROD para registry-server
+eureka:
+  server:
+    enable-self-preservation: true
+    eviction-interval-timer-in-ms: 60000
+
+logging:
+  level:
+    root: WARN

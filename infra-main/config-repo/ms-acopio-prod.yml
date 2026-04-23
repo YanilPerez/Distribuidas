@@ -1,0 +1,35 @@
+# Configuración PROD para ms-acopio
+# Todos los secretos vienen de variables de entorno (no hardcodeados).
+
+spring:
+  datasource:
+    url: ${DB_ACOPIO_URL}
+    username: ${DB_ACOPIO_USER}
+    password: ${DB_ACOPIO_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+server:
+  port: ${PORT:8081}
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:7081/eureka/}
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: WARN

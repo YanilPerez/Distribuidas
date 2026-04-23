@@ -1,0 +1,38 @@
+# Configuración PROD para ms-ventas
+
+spring:
+  datasource:
+    url: ${DB_VENTAS_URL}
+    username: ${DB_VENTAS_USER}
+    password: ${DB_VENTAS_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+server:
+  port: ${PORT:8083}
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:7081/eureka/}
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+inventario:
+  service:
+    url: lb://MS-INVENTARIO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: WARN

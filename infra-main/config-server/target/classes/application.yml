@@ -1,0 +1,29 @@
+server:
+  port: 7071
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native          # Lee archivos locales del filesystem (desarrollo)
+  cloud:
+    config:
+      server:
+        native:
+          # Ruta al config-repo. Puede sobreescribirse con la variable CONFIG_REPO_LOCATION.
+          # Por defecto apunta a la carpeta config-repo dentro de infra-main.
+          search-locations: ${CONFIG_REPO_LOCATION:file:../config-repo}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.config: DEBUG

@@ -1,0 +1,35 @@
+# Configuración DEV para ms-acopio
+# Estos valores sobreescriben los del application.yml local cuando el config-server está activo.
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_acopio?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+server:
+  port: 8081
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: http://localhost:7081/eureka/
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: INFO

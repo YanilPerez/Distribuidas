@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: ms-acopio
+  profiles:
+    active: dev
+
+  config:
+    # Si config-server no está disponible, el servicio arranca igual con los valores locales.
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:7071}"
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_acopio?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+server:
+  port: 8081
+
+# Eureka habilitado; si el registry-server no está activo, el servicio igual funciona.
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:7081/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO

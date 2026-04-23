@@ -1,0 +1,10 @@
+# Configuración PROD para gateway
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:7081/eureka/}
+
+logging:
+  level:
+    root: WARN
+    org.springframework.cloud.gateway: INFO

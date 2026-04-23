@@ -1,0 +1,41 @@
+server:
+  port: 7081
+
+spring:
+  application:
+    name: registry-server
+  profiles:
+    active: dev
+  config:
+    # Intenta cargar config desde config-server; si no está disponible, usa esta config local.
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:7071}"
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # El registry NO debe registrarse a sí mismo ni buscar otros servicios.
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    # Deshabilita el modo de autoprotección en desarrollo para que servicios caídos
+    # se eliminen del registro más rápido.
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.netflix.eureka: WARN
+    com.netflix.discovery: WARN
