@@ -144,49 +144,6 @@ GET /api/v1/prendas/{id}  →  PrendaResponse
 
 ---
 
-## Archivos modificados vs creados
-
-### ✅ CREADOS (nuevos)
-```
-infra-main/config-server/pom.xml
-infra-main/config-server/src/.../ConfigServerApplication.java
-infra-main/config-server/src/main/resources/application.yml
-
-infra-main/registry-server/pom.xml
-infra-main/registry-server/src/.../RegistryServerApplication.java
-infra-main/registry-server/src/main/resources/application.yml
-
-infra-main/gateway/pom.xml
-infra-main/gateway/src/.../GatewayApplication.java
-infra-main/gateway/src/main/resources/application.yml
-
-infra-main/config-repo/ms-acopio-dev.yml
-infra-main/config-repo/ms-acopio-prod.yml
-infra-main/config-repo/ms-inventario-dev.yml
-infra-main/config-repo/ms-inventario-prod.yml
-infra-main/config-repo/ms-ventas-dev.yml
-infra-main/config-repo/ms-ventas-prod.yml
-infra-main/config-repo/gateway-dev.yml
-infra-main/config-repo/gateway-prod.yml
-infra-main/config-repo/registry-server-dev.yml
-infra-main/config-repo/registry-server-prod.yml
-
-ms-ventas/src/main/java/.../client/InventarioClient.java
-ms-ventas/src/main/java/.../client/PrendaResponse.java
-```
-
-### ✏️ MODIFICADOS (ajustados)
-```
-ms-acopio/src/main/resources/application.yml     → Eureka enabled: true
-ms-inventario/src/main/resources/application.yml → Eureka enabled: true
-ms-ventas/src/main/resources/application.yml     → Eureka enabled: true + inventario.service.url
-ms-ventas/pom.xml                                → + openfeign + loadbalancer
-ms-ventas/src/main/java/.../MsVentasApplication.java → + @EnableFeignClients
-ms-ventas/src/main/java/.../service/impl/DetallePedidoServiceImpl.java → + InventarioClient
-```
-
----
-
 ## Notas técnicas
 
 - **Spring Boot 3.5.12 + Spring Cloud 2025.0.1** — versiones consistentes con el proyecto original.
